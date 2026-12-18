@@ -18,5 +18,5 @@ local function config()
 end
 
 return {
-    { 'tpope/vim-projectionist', config = config },
+    { 'tpope/vim-projectionist', lazy = false, config = config },
 }

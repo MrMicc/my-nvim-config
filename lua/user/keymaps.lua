@@ -41,6 +41,13 @@ t("<S-Right>", ":vertical resize +3<CR>")
 -- Navigate buffers --
 n("<S-l>", ":bnext<CR>")
 n("<S-h>", ":bprevious<CR>")
+vim.keymap.set("n", "<Space>ud", function()
+    require("trouble").toggle("diagnostics")
+end, { noremap = true, silent = true, nowait = true, desc = "Show diagnostics panel" })
+n("<leader>ud", function()
+    require("lazy").load({ plugins = { "trouble.nvim" } })
+    vim.cmd("Trouble diagnostics toggle")
+end, "Show diagnostics panel")
 
 -- Insert opts --
 --

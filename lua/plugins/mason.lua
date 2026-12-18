@@ -15,6 +15,7 @@ local function config()
             -- lsps
             { 'jdtls',                           auto_update = false },
             { 'groovy-language-server',          auto_update = false },
+            { 'jedi-language-server',            auto_update = false },
             { 'npm-groovy-lint',                 auto_update = false },
             { 'pyright',                         auto_update = false },
             { 'lua-language-server',             auto_update = false },
@@ -50,7 +51,7 @@ local function config()
             -- formatters
             { 'google-java-format',              auto_update = false },
             -- debuggers
-            { 'chrome-debug-adapter',            auto_update = true },
+            { 'js-debug-adapter',                auto_update = true },
             { 'cucumber-language-server',        auto_update = true },
             { 'codelldb',                        auto_update = true },
             { 'snyk-ls',                         auto_update = true },
@@ -83,6 +84,9 @@ return {
             require("mason-lspconfig").setup {
                 ensure_installed = { "marksman", "lemminx", "groovyls" },
                 automatic_installation = true,
+                automatic_enable = {
+                    exclude = { "snyk_ls", "ts_ls", "vtsls" },
+                },
             }
         end,
     },

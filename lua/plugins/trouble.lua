@@ -1,13 +1,17 @@
 return {
     {
         "folke/trouble.nvim",
-        event = 'VeryLazy',
+        lazy = false,
         config = function()
             require 'trouble'.setup {
                 follow = true,
-                auto_refresh = false,
+                auto_refresh = true,
                 modes = {
-                    diagnostics = { auto_open = true },
+                    diagnostics = {
+                        auto_open = true,
+                        auto_close = true,
+                        open_no_results = true,
+                    },
                 },
                 signs = {
                     error = conf.signs.error,
@@ -30,6 +34,11 @@ return {
                 "<leader>xx",
                 "<cmd>Trouble diagnostics toggle<cr>",
                 desc = "Diagnostics (Trouble)",
+            },
+            {
+                "<leader>ud",
+                "<cmd>Trouble diagnostics toggle<cr>",
+                desc = "Show diagnostics panel",
             },
             {
                 "<leader>xX",

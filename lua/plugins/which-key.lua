@@ -2,6 +2,40 @@ local vim_test_support = {
     "java",
 }
 
+local function run_sniprun()
+    vim.cmd.SnipClose()
+
+    if vim.bo.filetype == "python" then
+        vim.cmd("%SnipRun")
+        return
+    end
+
+    vim.cmd.SnipRun()
+end
+
+local function open_alternate(command)
+    if vim.bo.modified then
+        vim.cmd.write()
+    end
+
+    local ok, err = pcall(vim.api.nvim_cmd, {
+        cmd = command,
+        args = {},
+    }, {})
+    if ok then
+        return
+    end
+
+    local msg = tostring(err):match('Vim%(.-%):(.+)$') or tostring(err)
+    msg = vim.trim(msg)
+
+    if msg == "No alternate file" then
+        msg = "No alternate file for the current buffer"
+    end
+
+    vim.notify(msg, vim.log.levels.WARN, { title = "Projectionist" })
+end
+
 local function config()
     -- TODO: check if this is still needed
     vim.cmd([[
@@ -19,13 +53,14 @@ local function config()
     local tsht = require('tsht')
 
     -- dap
-    local dap, dapui = require 'dap', require 'dapui'
+    local dap = require 'dap'
+    local dapui_ok, dapui = pcall(require, 'dapui')
 
     -- which_key conf
     local wk = require 'which-key'
 
     -- neotest
-    local neotest = require 'neotest'
+    local neotest_ok, neotest = pcall(require, 'neotest')
 
     -- nvimtree
     local api = require 'nvim-tree.api'
@@ -41,7 +76,7 @@ local function config()
             z = true,
             g = false
         },
-        delay = 1000,
+        delay = 200,
     }
 
     wk.setup(conf)
@@ -102,7 +137,15 @@ local function config()
                 end,
                 desc = 'Clear all breakpoints'
             },
-            { "<F4>", dapui.eval,    desc = 'Debug eval' },
+            {
+                "<F4>",
+                function()
+                    if dapui_ok then
+                        dapui.eval()
+                    end
+                end,
+                desc = 'Debug eval'
+            },
             { "<F5>", dap.continue,  desc = 'Debug continue or attach' },
             { "<F6>", dap.step_into, desc = 'Debug step into' },
             { "<F7>", dap.step_out,  desc = 'Debug step out' },
@@ -116,14 +159,13 @@ local function config()
         { '<leader>p',   vim.cmd.PresentingStart,                                   desc = 'Present start' },
         { '<leader>uu',  vim.cmd.UndotreeToggle,                                    desc = 'Show undotree' },
         { '<leader>ul',  vim.cmd.Lazy,                                              desc = 'Lazy plugin manager' },
-        { '<leader>ud',  function() vim.cmd('Trouble diagnostics toggle') end,      desc = 'Show diagnostics panel' },
         { '<leader>uD',  vim.cmd.TodoLocList,                                       desc = 'Show comments diagnostics list' },
         { '<leader>um',  vim.cmd.MarkdownPreview,                                   desc = 'Markdown Preview' },
         { '<leader>ux',  function() vim.cmd(":CellularAutomaton make_it_rain") end, desc = 'AFK' },
         { '<leader>uz',  telescope.extensions.zoxide.list,                          desc = 'Show zoxide directories' },
         { '<leader>uh',  builtin.highlights,                                        desc = "Highlights" },
         -- { '<leader>ua',  rest.run,                                                         desc = "Execure nvim rest request under cursor" },
-        { '<leader>ur',  vim.cmd.SnipRun,                                           desc = 'Run code' },
+        { '<leader>ur',  run_sniprun,                                               desc = 'Run code' },
         { '<leader>uv',  vim.cmd.Pastify,                                           desc = 'Paste img' },
         { '<leader>us',  group = "Swap Buffer" },
         { '<leader>ush', function() require("swap-buffers").swap_buffers("h") end,  desc = "Swap left" },
@@ -148,6 +190,12 @@ local function config()
         { '<leader>ugh', "<cmd>DiffviewFileHistory % <cr>",                         desc = "File history", },
         { '<leader>ugl', "<cmd>DiffviewFileHistory <cr>",                           desc = "Git history", },
         { '<leader>ugd', "<cmd>Gitsigns diffthis HEAD<cr>",                         desc = "Diff", },
+        { '<leader>ugD', "<cmd>DiffviewOpen<cr>",                                    desc = "Diff all changes (IDE view)" },
+        { '<leader>ugi', function()
+            require('gitsigns').toggle_linehl()
+            require('gitsigns').toggle_deleted()
+        end, desc = "Toggle inline diff (+/- in buffer)" },
+        { '<leader>ugx', "<cmd>DiffviewClose<cr>",                                   desc = "Close Diffview" },
         {
             mode = { 'v' },
             { "<leader>uc", function() vim.cmd(":CarbonNow") end,      desc = 'Create code snippet image' },
@@ -207,28 +255,28 @@ local function config()
     local function test_nearest()
         if (is_vim_test()) then
             vim.cmd(":TestNearest")
-        else
+        elseif neotest_ok then
             neotest.run.run()
         end
     end
     local function test_file()
         if (is_vim_test()) then
             vim.cmd(":TestFile")
-        else
+        elseif neotest_ok then
             neotest.run.run(vim.fn.expand('%'))
         end
     end
     local function test_class()
         if (is_vim_test()) then
             vim.cmd(":TestClass")
-        else
+        elseif neotest_ok then
             neotest.run.run(vim.fn.expand('%'))
         end
     end
     local function test_suite()
         if (is_vim_test()) then
             vim.cmd(":TestSuite")
-        else
+        elseif neotest_ok then
             neotest.run.run({ suite = true })
         end
     end
@@ -240,9 +288,9 @@ local function config()
         -- { "<leader>tc", test_class,                                           desc = 'Run [c]lasstests with vim-test' },
         { "<leader>tf", test_file,                                                           desc = 'Run [f]ile test' },
         { "<leader>ta", test_suite,                                                          desc = 'Run [s]uite tests' },
-        { "<leader>td", function() neotest.run.run({ suite = false, strategy = 'dap' }) end, desc = '[d]ebug nearest test' },
-        { "<leader>ts", function() neotest.summary.toggle() end,                             desc = 'Toggle tests [s]ummary' },
-        { "<leader>to", function() neotest.output_panel.toggle() end,                        desc = 'Toggle tests [o]utput window' },
+        { "<leader>td", function() if neotest_ok then neotest.run.run({ suite = false, strategy = 'dap' }) end end, desc = '[d]ebug nearest test' },
+        { "<leader>ts", function() if neotest_ok then neotest.summary.toggle() end end,                             desc = 'Toggle tests [s]ummary' },
+        { "<leader>to", function() if neotest_ok then neotest.output_panel.toggle() end end,                        desc = 'Toggle tests [o]utput window' },
     })
 
 
@@ -291,20 +339,14 @@ local function config()
         {
             "gA",
             function()
-                if vim.api.nvim_buf_get_option(0, 'modified') then
-                    vim.cmd(":w")
-                end
-                vim.cmd(":AS")
+                open_alternate("AS")
             end,
             desc = 'buffer [A]lternate split'
         },
         {
             "ga",
             function()
-                if vim.api.nvim_buf_get_option(0, 'modified') then
-                    vim.cmd(":w")
-                end
-                vim.cmd(":A")
+                open_alternate("A")
             end,
             desc = 'buffer [a]lternate'
         },

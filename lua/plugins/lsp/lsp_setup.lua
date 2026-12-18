@@ -1,5 +1,7 @@
 local icons = require 'user.icons'
 
+vim.lsp.set_log_level(vim.log.levels.OFF)
+
 -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md
 --
 -- lsp settings:
@@ -17,6 +19,7 @@ utils.init_err_handler('jdtls', function() require "plugins.lsp.jdtls" end)
 utils.init_err_handler('jsonls', function() require "plugins.lsp.jsonls" end)
 utils.init_err_handler('ltexls', function() require "plugins.lsp.ltexls" end)
 utils.init_err_handler('lua_ls', function() require "plugins.lsp.lua_ls" end)
+utils.init_err_handler('jedi_language_server', function() require "plugins.lsp.jedi_language_server" end)
 utils.init_err_handler('pyright', function() require "plugins.lsp.pyright" end)
 utils.init_err_handler('rust_analyzer', function() require "plugins.lsp.rust_analyzer" end)
 utils.init_err_handler('terraformls', function() require "plugins.lsp.terraformls" end)
@@ -32,27 +35,6 @@ utils.init_err_handler('lemminx', function() require "plugins.lsp.lemminx" end)
 utils.init_err_handler('groovyls', function() require "plugins.lsp.groovyls" end)
 utils.init_err_handler('marksman', function() require "plugins.lsp.marksman" end)
 
--- diagnostic signs
-vim.fn.sign_define(
-    'DiagnosticSignError',
-    { text = icons.diagnostics.error, texthl = 'LspDiagnosticsDefaultError' }
-)
-
-vim.fn.sign_define(
-    'DiagnosticSignWarn',
-    { text = icons.diagnostics.warning, texthl = 'LspDiagnosticsDefaultWarning' }
-)
-
-vim.fn.sign_define(
-    'DiagnosticSignInfo',
-    { text = icons.diagnostics.info, texthl = 'LspDiagnosticsDefaultInformation' }
-)
-
-vim.fn.sign_define(
-    'DiagnosticSignHint',
-    { text = icons.diagnostics.hint, texthl = 'LspDiagnosticsDefaultHint' }
-)
-
 vim.cmd('highlight link LspDiagnosticsDefaultError DiagnosticError ')
 vim.cmd('highlight link LspDiagnosticsDefaultWarning DiagnosticWarn ')
 vim.cmd('highlight link LspDiagnosticsDefaultInformation DiagnosticInfo ')
@@ -62,7 +44,14 @@ vim.cmd('highlight link LspDiagnosticsDefaultHint DiagnosticHint ')
 vim.diagnostic.config {
     underline        = false,
     virtual_text     = false,
-    signs            = true,
+    signs            = {
+        text = {
+            [vim.diagnostic.severity.ERROR] = icons.diagnostics.error,
+            [vim.diagnostic.severity.WARN] = icons.diagnostics.warning,
+            [vim.diagnostic.severity.INFO] = icons.diagnostics.info,
+            [vim.diagnostic.severity.HINT] = icons.diagnostics.hint,
+        },
+    },
     update_in_insert = true,
     severity_sort    = true,
     float            = {

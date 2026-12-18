@@ -5,7 +5,7 @@ end
 
 return {
     { 'mfussenegger/nvim-dap',       config = config },
-    { 'rcarriga/nvim-dap-ui' },
+    { 'rcarriga/nvim-dap-ui',      dependencies = { 'nvim-neotest/nvim-nio' } },
     { 'mfussenegger/nvim-dap-python' },
     { 'jayp0521/mason-nvim-dap.nvim' },
     {

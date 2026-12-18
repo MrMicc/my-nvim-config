@@ -60,14 +60,14 @@ return
                 openai_params = {
                     frequency_penalty = 0,
                     presence_penalty = 0,
-                    max_tokens = 600,
-                    temperature = 0,
+                    max_completion_tokens = 600,
+                    temperature = 1,
                     top_p = 1,
                     n = 1,
                 },
                 openai_edit_params = {
-                    max_tokens = 600,
-                    temperature = 0.1,
+                    max_completion_tokens = 600,
+                    temperature = 1,
                     top_p = 1,
                     n = 1,
                 },

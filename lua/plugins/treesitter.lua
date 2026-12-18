@@ -12,21 +12,6 @@ local function config()
         },
         enable = true,
         context_commentstring = { enable = false },
-        -- https://github.com/nvim-treesitter/nvim-treesitter-refactor#highlight-definitions
-        refactor = {
-            highlight_current_scope = { enable = false },
-            highlight_definitions = {
-                enable = true,
-                -- Set to false if you have an `updatetime` of ~100.
-                clear_on_cursor_move = false,
-            },
-            smart_rename = {
-                enable = true,
-                keymaps = {
-                    smart_rename = "grr",
-                },
-            },
-        },
         textobjects = {
             swap = {
                 enable = true,
@@ -130,16 +115,6 @@ local function config()
                 node_decremental = "grm",
             },
         },
-        -- https://github.com/RRethy/nvim-treesitter-textsubjects
-        textsubjects = {
-            enable = true,
-            prev_selection = ',', -- (Optional) keymap to select the previous selection
-            keymaps = {
-                ['.'] = 'textsubjects-smart',
-                [';'] = 'textsubjects-container-outer',
-                ['i;'] = 'textsubjects-container-inner',
-            },
-        },
     }
 
 
@@ -174,7 +149,5 @@ return {
         -- event = 'VeryLazy'
     },
     { 'nvim-treesitter/nvim-treesitter-textobjects' },
-    { 'RRethy/nvim-treesitter-textsubjects',         event = 'VeryLazy' },
-    { 'nvim-treesitter/nvim-treesitter-refactor',    event = 'VeryLazy' },
     { 'JoosepAlviste/nvim-ts-context-commentstring', event = 'VeryLazy' },
 }
