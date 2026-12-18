@@ -1,8 +1,8 @@
 plugged
 .DS_Store
 plugin/packer_compiled.lua
-.lazy-lock.json
-lazy-lock.json
 spell/**.add.**
 spell/**.add
 spell/*.add
+.nvimlog
+lazy-lock_bak.json
