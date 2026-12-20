@@ -28,13 +28,14 @@ return {
             ring_chunk_size = 64,
             ring_scope = 1024,
             ring_update_ms = 1000,
-            keymap_fim_trigger = "<c-e>",
-            keymap_fim_accept_full = "<c-e>",
+            -- <C-e> e <Tab> pertencem ao blink.cmp (hide / accept do menu)
+            keymap_fim_trigger = "<c-;>",
+            keymap_fim_accept_full = "<c-y>",
             keymap_fim_accept_line = "",
             keymap_fim_accept_word = "",
             n_prefix = 1024,
             n_suffix = 1024,
-            auto_fim = false,
+            auto_fim = true,
             enable_at_startup = is_llama_cpp_running,
         }
     end,
