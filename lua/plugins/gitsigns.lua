@@ -16,7 +16,6 @@ local function config()
         numhl                        = true,  -- Toggle with `:Gitsigns toggle_numhl`
         linehl                       = false, -- Toggle with `:Gitsigns toggle_linehl`
         word_diff                    = false, -- Toggle with `:Gitsigns toggle_word_diff`
-        show_deleted                 = false, -- Toggle with `:Gitsigns toggle_deleted`
         watch_gitdir                 = {
             interval = 3000,
             follow_files = true

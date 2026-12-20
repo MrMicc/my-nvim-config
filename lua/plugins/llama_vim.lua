@@ -18,7 +18,7 @@ return {
             api_key = ' ',
             model_fim = ' ',
             n_predict = 128,
-            stop_strings = {},
+            stop_strings_fim = {},
             t_max_prompt_ms = 500,
             t_max_predict_ms = 500,
             show_info = 2,
