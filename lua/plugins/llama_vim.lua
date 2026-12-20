@@ -21,7 +21,7 @@ return {
             stop_strings_fim = {},
             t_max_prompt_ms = 500,
             t_max_predict_ms = 500,
-            show_info = 2,
+            show_info = 0, -- 2 = rodapé inline "c: r: p: g:" ao lado da sugestão (ruído)
             max_line_suffix = 8,
             max_cache_keys = 250,
             ring_n_chunks = 16,
