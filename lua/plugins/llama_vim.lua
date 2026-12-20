@@ -31,6 +31,9 @@ return {
             -- <C-e> e <Tab> pertencem ao blink.cmp (hide / accept do menu)
             keymap_fim_trigger = "<c-;>",
             keymap_fim_accept_full = "<c-y>",
+            -- o padrão (<C-L>/<C-H>) sobrepõe o movimento de cursor no insert e o Backspace
+            keymap_fim_next = "<c-.>",
+            keymap_fim_prev = "<c-,>",
             keymap_fim_accept_line = "",
             keymap_fim_accept_word = "",
             n_prefix = 1024,
