@@ -1,6 +1,6 @@
 local icons = require 'user.icons'
 
-vim.lsp.set_log_level(vim.log.levels.OFF)
+vim.lsp.log.set_level(vim.log.levels.OFF)
 
 -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md
 --

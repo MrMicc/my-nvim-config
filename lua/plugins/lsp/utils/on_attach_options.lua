@@ -116,9 +116,7 @@ local go_to_with_options = function(callback)
     end)
 end
 
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
-    border = "rounded",
-})
+-- hover border: vim.lsp.with foi removido no nvim 0.13; o.winborder (settings.lua) já cobre
 
 ---return on_attach_function configured based on @param params
 -- @param params table
