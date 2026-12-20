@@ -9,7 +9,7 @@ M.copilot = {
 }
 
 M.codeium = {
-    enabled = true
+    enabled = false -- plugin removido (serviço descontinuado); só o evil_line (inativo) ainda lê isto
 }
 
 M.colemak = {

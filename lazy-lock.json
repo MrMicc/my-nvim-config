@@ -159,6 +159,5 @@
   "vim-vspec": { "branch": "master", "commit": "600b25c71f98ac9058c75acc18eabf538b2907a3" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
   "windline.nvim": { "branch": "master", "commit": "2e83922bf289ffd30fbd7f7028fdb4711592dd92" },
-  "windsurf.nvim": { "branch": "main", "commit": "821b570b526dbb05b57aa4ded578b709a704a38a" },
   "zen-mode.nvim": { "branch": "main", "commit": "8564ce6d29ec7554eb9df578efa882d33b3c23a7" }
 }

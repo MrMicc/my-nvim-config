@@ -1,20 +1,9 @@
 -- highlights
 local user_colors = require("user.colors").colors
 
-local codeium_status = function()
-    local status = require('codeium.virtual_text').status()
-
-    print(status.total)
-    print(status.state)
-    if status.state == 'idle' then
-        return 'idle'
-    elseif status.state == 'completions' and status.total > 0 then
-        return string.format('%d/%d', status.current, status.total)
-    elseif status.state == 'waiting' then
-        return "Thinking..."
-    end
-
-    return ' 0/0 '
+-- llama.vim não expõe status: as autocmds do grupo `llama` só existem enquanto está habilitado
+local llama_status = function()
+    return vim.fn.exists('#llama#TextYankPost') == 1 and 'llama' or 'off'
 end
 
 local colors = {
@@ -270,7 +259,7 @@ components.gen_ai = {
         return {
             { ' ', state.mode[2] },
             { '  ', state.mode[2] },
-            { padding(require('codeium.virtual_text').status_string(), 4), 'White' },
+            { padding(llama_status(), 4), 'White' },
             { '   ', 'LabelOff' }
         }
     end,

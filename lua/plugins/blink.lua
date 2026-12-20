@@ -149,7 +149,6 @@ return {
                         'snippets',
                         'avante',
                         'buffer',
-                        'codeium',
                     },
                     providers = {
                         avante = {
@@ -162,18 +161,6 @@ return {
                                 for _, item in ipairs(items) do
                                     item.kind_icon = '󰯫 '
                                     item.kind_name = 'avante'
-                                end
-                                return items
-                            end
-                        },
-                        codeium = {
-                            name = 'codeium',
-                            module = 'codeium.blink',
-                            async = true,
-                            transform_items = function(ctx, items)
-                                for _, item in ipairs(items) do
-                                    item.kind_icon = ' '
-                                    item.kind_name = 'codeium'
                                 end
                                 return items
                             end
