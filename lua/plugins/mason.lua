@@ -85,7 +85,7 @@ return {
                 ensure_installed = { "marksman", "lemminx", "groovyls" },
                 automatic_installation = true,
                 automatic_enable = {
-                    exclude = { "snyk_ls", "ts_ls", "vtsls" },
+                    exclude = { "snyk_ls", "ts_ls", "vtsls", "jdtls" }, -- jdtls é iniciado pelo nvim-jdtls; habilitar aqui duplica o client
                 },
             }
         end,

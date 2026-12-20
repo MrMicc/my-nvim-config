@@ -21,7 +21,6 @@ local home = os.getenv "HOME"
 -- local java_17 = os.getenv "JAVA_17"
 -- local java_19 = os.getenv "JAVA_19"
 local java_21 = os.getenv "JAVA_21"
--- local java_21_jdtls = home .. "/.asdf/installs/java/corretto-21.0.6.7.1"
 
 -- maybe needs to improve marks because multimodule projects (maven/gradle)
 local root_markers = { 'pom.xml', 'gradlew', 'mvnw', '.git', 'settings.gradle', '.lsp_root' }
@@ -43,7 +42,7 @@ end
 
 
 -- lombok jar path
-local lombok_jar = vim.fn.glob(home .. '/.config/nvim/lua/plugins/lsp/files/jdtls/lombok-*.jar')
+local lombok_jar = get_package_install_path('jdtls') .. '/lombok.jar'
 -- local lombok_jar = home .. "/Downloads/lombok.jar"
 -- print(lombok_jar)
 
@@ -115,9 +114,9 @@ end
 -- resolve os string to determine the jdtls plugin jar launcher
 local function get_os_string()
     local os
-    if vim.fn.has "macunix" then
+    if vim.fn.has "macunix" == 1 then
         os = "mac"
-    elseif vim.fn.has "win32" then
+    elseif vim.fn.has "win32" == 1 then
         os = "win"
     else
         os = "linux"
@@ -159,7 +158,7 @@ local function get_settings()
                 settings = {
                     -- make sure to download the file from https://github.com/google/styleguide/blob/gh-pages/eclipse-java-google-style.xml
                     -- url = home .. "/.config/nvim/lua/plugins/lsp/files/jdtls/eclipse-java-google-style.xml",
-                    url = home .. "/.config/nvim/lua/plugins/lsp/files/jdtls/intellij-google-style.xml",
+                    url = home .. "/.config/nvim/lua/plugins/lsp/files/jdtls/intellij-java-google-style.xml",
                     profile = "GoogleStyle",
                 },
             },
@@ -252,11 +251,9 @@ local function get_cmd()
         '-Dosgi.bundles.defaultStartLevel=4',
         '-Declipse.product=org.eclipse.jdt.ls.core.product',
         '-Dlog.protocol=true',
-        '-noverify',
         '-XX:TieredStopAtLevel=1',
         '-Dlog.level=ALL',
         '-Xmx3G',
-        "-XX:+UseShenandoahGC",
         '-javaagent:' .. lombok_jar,
         '--add-modules=ALL-SYSTEM',
         '--add-opens', 'java.base/java.util=ALL-UNNAMED',
@@ -290,12 +287,11 @@ local function jdtls_start_or_attach()
     jdtls.start_or_attach(jdtls_config)
 end
 
-vim.api.nvim_exec([[
-  augroup JDTLSAutocmd
-    autocmd!
-    autocmd BufRead,BufNewFile *.class lua jdtls_start_or_attach()
-  augroup END
-]], false)
+-- jdtls_start_or_attach é local: o autocmd vimscript antigo não enxergava a função
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    pattern = "*.class",
+    callback = jdtls_start_or_attach
+})
 
 vim.api.nvim_create_autocmd("Filetype", {
     pattern = "java",
