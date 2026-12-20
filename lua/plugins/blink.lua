@@ -73,7 +73,8 @@ end
 
 return {
     'saghen/blink.cmp',
-    dependencies = { 'rafamadriz/friendly-snippets', 'L3MON4D3/LuaSnip', 'Kaiser-Yang/blink-cmp-avante' },
+    dependencies = { 'rafamadriz/friendly-snippets', 'L3MON4D3/LuaSnip', 'Kaiser-Yang/blink-cmp-avante',
+        'milanglacier/minuet-ai.nvim' },
     version = '1.*',
     config = function()
         -- require("luasnip.loaders.from_vscode").load()
@@ -107,6 +108,8 @@ return {
                         'fallback'
                     },
                     ['<S-Tab>'] = { 'snippet_backward', 'fallback' },
+                    -- pede sugestão da IA (llama) sob demanda
+                    ['<C-;>'] = require('minuet').make_blink_map(),
 
                     ['<Up>'] = { 'select_prev', 'fallback' },
                     ['<Down>'] = { 'select_next', 'fallback' },
@@ -120,7 +123,8 @@ return {
 
                 completion = {
                     trigger       = {
-                        show_in_snippet = true
+                        show_in_snippet = true,
+                        prefetch_on_insert = false, -- evita requests à IA a cada entrada em insert (recomendado pelo minuet)
                     },
                     list          = {
                         selection = {
@@ -149,8 +153,24 @@ return {
                         'snippets',
                         'avante',
                         'buffer',
+                        'minuet',
                     },
                     providers = {
+                        minuet = {
+                            name = 'minuet',
+                            module = 'minuet.blink',
+                            async = true,
+                            -- deve casar com minuet.request_timeout (segundos) * 1000
+                            timeout_ms = 3000,
+                            score_offset = 50, -- sugestão da IA sobe no menu
+                            transform_items = function(ctx, items)
+                                for _, item in ipairs(items) do
+                                    item.kind_icon = '󰳆 '
+                                    item.kind_name = 'llama'
+                                end
+                                return items
+                            end
+                        },
                         avante = {
                             module = 'blink-cmp-avante',
                             name = 'avante',

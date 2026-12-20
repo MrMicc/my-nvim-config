@@ -7,8 +7,8 @@
 brew install llama.cpp
 ```
 
-The server must listen on port `11435` (`lua/plugins/llama_vim.lua` points to it; llama.vim
-only auto-enables when that port answers). The first run downloads the model (~3 GB for 3B),
+The server must listen on port `11435` (`lua/plugins/minuet.lua` points to it; minuet-ai
+shows no suggestions when it is down). The first run downloads the model (~3 GB for 3B),
 so start it once by hand: `llama-server --fim-qwen-3b-default --port 11435`.
 
 ## How to create MacOS background service

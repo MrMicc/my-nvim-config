@@ -1,9 +1,10 @@
 -- highlights
 local user_colors = require("user.colors").colors
 
--- llama.vim não expõe status: as autocmds do grupo `llama` só existem enquanto está habilitado
+-- sugestão automática da IA (minuet no menu do blink); `:Minuet blink toggle` liga/desliga
 local llama_status = function()
-    return vim.fn.exists('#llama#TextYankPost') == 1 and 'llama' or 'off'
+    local ok, minuet = pcall(require, 'minuet')
+    return ok and minuet.config.blink.enable_auto_complete and 'llama' or 'off'
 end
 
 local colors = {
