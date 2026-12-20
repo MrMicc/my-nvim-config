@@ -103,7 +103,6 @@ end
 local function get_rag_service_conf()
     return {                            -- RAG Service configuration
         enabled = false,                -- Enables the RAG service
-        host_mount = os.getenv("HOME"), -- Host mount path for the rag service (Docker will mount this path)
         runner = "docker",              -- Runner for the RAG service (can use docker or nix)
         llm = {                         -- Language Model (LLM) configuration for RAG service
             provider = "rag",
@@ -115,15 +114,14 @@ local function get_rag_service_conf()
                 embed_batch_size = 10
             },
         },
-        docker_extra_args = "", -- Extra arguments to pass to the docker command
     }
 end
 
 return {
     "yetone/avante.nvim",
     event = "VeryLazy",
-    -- pinado: versões novas (avante-corp) exigem rock mega.cmdparse + rustc 1.97.1 e config nova
-    commit = "72d07f217aa652c18381daeec4ce145f1793a953",
+    -- tag da release: casa com as libs pré-compiladas baixadas pelo build.sh (main exige rustc 1.97.1 p/ compilar)
+    tag = "v0.5.0",
     version = false, -- Never set this value to "*"! Never!
     opts = {
         debug = false,
@@ -149,7 +147,6 @@ return {
         windows = {
             ---@type "right" | "left" | "top" | "bottom"
             position = "right",   -- the position of the sidebar
-            wrap = true,          -- similar to vim.o.wrap
             width = 35,           -- default % based on available width
             sidebar_header = {
                 enabled = true,   -- true, false to enable/disable the header
@@ -179,14 +176,14 @@ return {
             },
         },
     },
-    -- if you want to build from source then do `make BUILD_FROM_SOURCE=true`
+    -- compila com cargo (v0.5.0 pede rustc >= 1.94); as libs pré-compiladas de macOS vêm linkadas ao libiconv do /nix
     build = "make",
-    -- build = "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false" -- for windows
     dependencies = {
         "nvim-treesitter/nvim-treesitter",
         "stevearc/dressing.nvim",
         "nvim-lua/plenary.nvim",
         "MunifTanjim/nui.nvim",
+        { "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
         --- The below dependencies are optional,
         "echasnovski/mini.pick",         -- for file_selector provider mini.pick
         "nvim-telescope/telescope.nvim", -- for file_selector provider telescope
