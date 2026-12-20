@@ -122,6 +122,8 @@ end
 return {
     "yetone/avante.nvim",
     event = "VeryLazy",
+    -- pinado: versões novas (avante-corp) exigem rock mega.cmdparse + rustc 1.97.1 e config nova
+    commit = "72d07f217aa652c18381daeec4ce145f1793a953",
     version = false, -- Never set this value to "*"! Never!
     opts = {
         debug = false,

@@ -4,7 +4,7 @@
   "alpha-nvim": { "branch": "main", "commit": "764cb9e230ac64c22074085a89dfc2b59ef42ea0" },
   "asyncrun.vim": { "branch": "master", "commit": "98d3c0fdeb983f0ef62fe3a49da440f6d2c045ce" },
   "autolist.nvim": { "branch": "main", "commit": "339499695d3be8c44aefef1d2516464758957004" },
-  "avante.nvim": { "branch": "main", "commit": "8645fb0679b794bdbf95004dc2ad6c69d650d02d" },
+  "avante.nvim": { "branch": "main", "commit": "72d07f217aa652c18381daeec4ce145f1793a953" },
   "awesome-vim-colorschemes": { "branch": "master", "commit": "5509b41a0202544a0ab207baa4e88667fb05c3fe" },
   "battery.nvim": { "branch": "main", "commit": "94d2b7ccafc1e932c488ff17266b552a2102c378" },
   "better-escape.nvim": { "branch": "master", "commit": "3f4bc0b326606264ff75967f59091b5ddada0554" },
